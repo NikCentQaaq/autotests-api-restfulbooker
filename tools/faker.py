@@ -53,6 +53,16 @@ class Fake:
         )
 
 
+# зависимость дат
+    def booking_dates(self) -> dict[str, date]:
+        checkin = self.checkin()
+
+        return {
+            "checkin": checkin,
+            "checkout": self.checkout(checkin)
+        }
+
+
 
 
 fake = Fake(faker=Faker())
