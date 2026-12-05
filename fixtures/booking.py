@@ -18,12 +18,10 @@ def public_booking_client():
 
 
 @pytest.fixture
-def private_booking_client():
+def private_booking_client(function_user):
     """Клиент для запросов, требующих авторизации"""
 
-    request_login = LoginRequestSchema()
-
-    client = get_private_bookings_client(request_login)
+    client = get_private_bookings_client(function_user.auth_user())
 
     yield client
 

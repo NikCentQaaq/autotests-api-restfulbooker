@@ -1,9 +1,9 @@
 from datetime import date
 
-from pydantic import BaseModel
+from pydantic import BaseModel, RootModel
 
 
-class QueryBookingsNameSchema(BaseModel):
+class BookingsNameSchema(BaseModel):
     firstname: str
     lastname: str
 
@@ -13,19 +13,26 @@ class BookingsDateSchema(BaseModel):
     checkout: date
 
 
-class BookingInfo(BaseModel):
+class BookingIdSchema(BaseModel):
+    bookingid: int
+
+class ResponseGetBookingsIdsSchema(RootModel[list[BookingIdSchema]]):
+    pass
+
+
+class BookingInfoSchema(BaseModel):
     firstname: str
     lastname: str
     totalprice: int
     depositpaid: bool
     bookingdates: BookingsDateSchema
-    additionalneeds: str | None = None
+    additionalneeds: str
 
 
 
 class ResponseCreateBookingSchema(BaseModel):
     bookingid: int
-    booking: BookingInfo
+    booking: BookingInfoSchema
 
 
 
