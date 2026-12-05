@@ -29,7 +29,7 @@ class ResponseCreateBookingSchema(BaseModel):
 
 
 
-class RequestPathSchema(BaseModel):
+class RequestPatchSchema(BaseModel):
     firstname: str | None = None
     lastname: str | None = None
     totalprice: int| None = None

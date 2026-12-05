@@ -1,7 +1,7 @@
 from httpx import Response
 
 from clients.api_client import APIClient
-from clients.auth.auth_schema import LoginResponseSchema
+from clients.auth.auth_schema import LoginRequestSchema
 
 
 class AuthenticationClient(APIClient):
@@ -10,7 +10,7 @@ class AuthenticationClient(APIClient):
     """
 
 
-    def login_api(self, request: LoginResponseSchema) -> Response:
+    def login_api(self, request: LoginRequestSchema) -> Response:
         """
         Метод выполняет аутентификацию пользователя.
         :param request: Словарь с email и password.

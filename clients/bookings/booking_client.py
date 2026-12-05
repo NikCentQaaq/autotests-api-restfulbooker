@@ -1,6 +1,6 @@
 from httpx import Response
 from clients.api_client import APIClient
-from clients.bookings.booking_schema import QueryBookingsNameSchema, BookingsDateSchema, BookingInfo
+from clients.bookings.booking_schema import QueryBookingsNameSchema, BookingsDateSchema, BookingInfo, RequestPatchSchema
 
 
 class BookingsClient(APIClient):
@@ -51,3 +51,11 @@ class BookingsClient(APIClient):
         return self.put(f'/booking/{id}', json=request.model_dump())
 
 
+    def patch_update_booking(self, id: int, request: RequestPatchSchema) -> Response:
+
+        return self.patch(f'/booking/{id}', json=request.model_dump())
+
+
+
+    def delete_booking(self, id: int) -> Response:
+        return self.delete(f'/booking/{id}')
