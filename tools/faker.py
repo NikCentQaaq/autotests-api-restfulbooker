@@ -55,3 +55,4 @@ class Fake:
 
 
 
+fake = Fake(faker=Faker())

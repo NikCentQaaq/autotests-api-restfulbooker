@@ -1,6 +1,8 @@
 from datetime import date
 
-from pydantic import BaseModel, RootModel
+from pydantic import BaseModel, RootModel, Field
+
+from tools.faker import fake
 
 
 class BookingsNameSchema(BaseModel):
@@ -30,12 +32,6 @@ class BookingInfoSchema(BaseModel):
 
 
 
-class ResponseCreateBookingSchema(BaseModel):
-    bookingid: int
-    booking: BookingInfoSchema
-
-
-
 class RequestPatchSchema(BaseModel):
     firstname: str | None = None
     lastname: str | None = None
@@ -44,6 +40,27 @@ class RequestPatchSchema(BaseModel):
     bookingdates: BookingsDateSchema | None = None
     additionalneeds: str | None = None
 
+
+
+
+class CreateDateSchema(BaseModel):
+    checkin: date = Field(default_factory=fake.checkin())
+    checkout: date = Field(default_factory=fake.checkout())
+
+
+class RequestCreateBookingSchema(BaseModel):
+    firstname: str = Field(default_factory=fake.firstname())
+    lastname: str = Field(default_factory=fake.lastname())
+    totalprice: int = Field(default_factory=fake.totalprice())
+    depositpaid: bool = Field(default_factory=fake.depositpaid())
+    bookingdates: CreateDateSchema
+    additionalneeds: str = Field(default_factory=fake.additionalneeds())
+
+
+
+class ResponseCreateBookingSchema(BaseModel):
+    bookingid: int
+    booking: BookingInfoSchema
 
 
 
