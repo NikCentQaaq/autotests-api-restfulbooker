@@ -53,7 +53,8 @@ class BookingsClient(APIClient):
 
     def patch_update_booking(self, id: int, request: RequestPatchSchema) -> Response:
 
-        return self.patch(f'/booking/{id}', json=request.model_dump())
+        return self.patch(f'/booking/{id}', json=request.model_dump(exclude_unset=True))
+                                                                  #исключить поля none
 
 
 

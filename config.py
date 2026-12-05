@@ -1,6 +1,5 @@
-from typing import Self
 
-from pydantic import BaseModel, HttpUrl, DirectoryPath
+from pydantic import BaseModel, HttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

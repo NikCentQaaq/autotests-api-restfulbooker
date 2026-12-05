@@ -6,7 +6,7 @@ class LoginRequestSchema(BaseModel):
     """
     Описание структуры запроса на аутентификацию.
     """
-    email: str = Field(default="admin")
+    username: str = Field(default="admin")
     password: str = Field(default="password123")
 
 
