@@ -1,0 +1,15 @@
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+INFO     BASE_ASSERTIONS:base.py:13 Проверка, что статус-код ответа равен 200
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос GET  https://restful-booker.herokuapp.com/booking?checkin=2026-12-15&checkout=2027-01-14
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking?checkin=2026-12-15&checkout=2027-01-14
+INFO     BASE_ASSERTIONS:base.py:13 Проверка, что статус-код ответа равен 200
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4208
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4208
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/4208
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/4208
+INFO     BASE_ASSERTIONS:base.py:13 Проверка, что статус-код ответа равен 201
