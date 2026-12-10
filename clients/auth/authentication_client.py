@@ -23,13 +23,15 @@ class AuthenticationClient(APIClient):
 
 
 
-    def login(self, request: LoginRequestSchema) -> LoginResponseSchema:
-        response = self.login_api(request)
 
-        # Инициализируем модель через валидацию JSON строки
+    def login(self, request: LoginRequestSchema) -> LoginResponseSchema:
+        """
+        Выполняет авторизацию и валидирует ответ API.
+        """
+        response = self.login_api(request)
+        response.raise_for_status()
+
         return LoginResponseSchema.model_validate_json(response.text)
-                  # response.text возвращает ответ в виде строки.
-                  # model_validate_json() парсит строку и создает ОБЪЕКТ МОДЕЛИ
 
 
 

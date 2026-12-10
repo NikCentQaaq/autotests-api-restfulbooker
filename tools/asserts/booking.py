@@ -1,12 +1,12 @@
 import allure
 
 from clients.bookings.booking_schema import BookingInfoSchema, ResponseGetBookingsIdsSchema, RequestBookingSchema, \
-    RequestPatchSchema
+    RequestPatchSchema, ResponseCreateBookingSchema
 from tools.asserts.base import assert_equal
 
 
 @allure.step("Проверка значения полей бронирования")
-def assert_booking(actual: BookingInfoSchema, expected: BookingInfoSchema):
+def assert_booking(actual, expected):
     """
     Проверяет соответствия полей бронирования ожидаемому.
     """
@@ -27,7 +27,7 @@ def assert_booking(actual: BookingInfoSchema, expected: BookingInfoSchema):
 # ---------- POST /booking ----------
 
 @allure.step("Проверка ответа на создание бронирования")
-def assert_create_booking_response(request: BookingInfoSchema, response: ResponseCreateBookingSchema):
+def assert_create_booking_response(request: RequestBookingSchema, response: ResponseCreateBookingSchema):
     assert_booking(
         actual=response.booking,
         expected=request

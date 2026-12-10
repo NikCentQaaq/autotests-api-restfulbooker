@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 from faker import Faker
 
+from clients.bookings.booking_date_schema import BookingsDateSchema
 
 
 class Fake:
@@ -45,7 +46,7 @@ class Fake:
 
 
     def depositpaid(self) -> bool:
-        return self.faker.random_boolean()
+        return self.faker.boolean()
 
     def additionalneeds(self) -> str:
         return self.faker.random_element(
@@ -54,13 +55,14 @@ class Fake:
 
 
 # зависимость дат
-    def booking_dates(self) -> dict[str, date]:
+    def booking_dates(self) -> BookingsDateSchema:
         checkin = self.checkin()
+        checkout = self.checkout(checkin)
 
-        return {
-            "checkin": checkin,
-            "checkout": self.checkout(checkin)
-        }
+        return BookingsDateSchema(
+            checkin=checkin,
+            checkout=checkout,
+        )
 
 
 

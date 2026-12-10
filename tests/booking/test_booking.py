@@ -1,0 +1,149 @@
+from email.policy import HTTP
+from http import HTTPStatus
+
+import allure
+from httpx import Client
+
+from clients.bookings.booking_client import BookingsClient
+from clients.bookings.booking_date_schema import BookingsDateSchema
+from clients.bookings.booking_schema import ResponseGetBookingsIdsSchema, BookingsNameSchema, \
+    ResponseCreateBookingSchema, BookingInfoSchema, RequestBookingSchema, RequestPatchSchema
+from tools.asserts.base import assert_status_code
+from tools.asserts.booking import assert_booking, assert_create_booking_response, assert_update_booking_response, \
+    assert_partial_update_booking_response
+from tools.faker import fake
+
+
+class TestBooking:
+
+    @allure.title("Получение списка ID всех бронирований")
+    def test_get_all_booking(self, public_booking_client: BookingsClient):
+
+        response = public_booking_client.get_all_bookings()
+
+
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = ResponseGetBookingsIdsSchema.model_validate(response.json())
+        print(response_data)
+
+
+        assert isinstance(response_data.root, list)
+
+        for booking in response_data.root:
+            assert booking.bookingid > 0
+
+
+
+
+
+    def test_get_booking_by_name(self, public_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        request = BookingsNameSchema(firstname=created_booking.booking.firstname, lastname=created_booking.booking.lastname)
+        response = public_booking_client.get_bookings_by_name(request)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = ResponseGetBookingsIdsSchema.model_validate(response.json())
+
+        assert response_data.root, "Список бронирований не должен быть пустым"
+
+        for booking in response_data.root:
+            assert booking.bookingid > 0
+
+
+
+    def test_get_booking_by_date(self, public_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        request = BookingsDateSchema(checkin=created_booking.booking.bookingdates.checkin,
+                                     checkout=created_booking.booking.bookingdates.checkout)
+        response = public_booking_client.get_bookings_by_date(request)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = ResponseGetBookingsIdsSchema.model_validate(response.json())
+
+        assert response_data.root, "Список бронирований не должен быть пустым"
+
+        for booking in response_data.root:
+            assert booking.bookingid > 0
+
+
+
+
+
+    def test_booking_by_id(self, public_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        response = public_booking_client.get_booking_by_id(created_booking.bookingid)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = BookingInfoSchema.model_validate(response.json())
+
+        assert_booking(response_data, created_booking.booking)
+
+
+
+
+
+    def test_create_booking(self, public_booking_client: BookingsClient):
+
+        request = RequestBookingSchema()
+
+        response = public_booking_client.create_booking(request)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = ResponseCreateBookingSchema.model_validate(response.json())
+
+        assert_create_booking_response(request, response_data)
+
+
+
+
+    def test_update_booking(self, private_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        request = RequestBookingSchema()
+        response = private_booking_client.update_booking(id=created_booking.bookingid, request=request)
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = BookingInfoSchema.model_validate(response.json())
+
+        assert_update_booking_response(request, response_data)
+
+
+
+    def test_patch_booking(self, private_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        request = RequestPatchSchema(firstname=fake.firstname())
+
+        response = private_booking_client.patch_update_booking(id=created_booking.bookingid, request=request)
+        assert_status_code(response.status_code, HTTPStatus.OK)
+
+        response_data = BookingInfoSchema.model_validate(response.json())
+        assert_partial_update_booking_response(request, response_data)
+
+
+
+
+    def test_delete_booking(self, private_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+
+        response = private_booking_client.delete_booking(id=created_booking.bookingid)
+
+        assert_status_code(response.status_code, HTTPStatus.CREATED)
+
+
+        response_get = private_booking_client.get_booking_by_id(id=created_booking.bookingid)
+        assert_status_code(response_get.status_code, HTTPStatus.NOT_FOUND)
+
+
+
+
+
+
+
+
+
+
+

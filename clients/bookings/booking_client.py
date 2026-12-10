@@ -1,6 +1,7 @@
 from httpx import Response
 from clients.api_client import APIClient
-from clients.bookings.booking_schema import BookingsNameSchema, BookingsDateSchema, BookingInfoSchema, RequestPatchSchema
+from clients.bookings.booking_schema import BookingsNameSchema, BookingsDateSchema, BookingInfoSchema, \
+    RequestPatchSchema, RequestBookingSchema
 
 
 class BookingsClient(APIClient):
@@ -20,7 +21,7 @@ class BookingsClient(APIClient):
 
     def get_bookings_by_date(self, query_date: BookingsDateSchema) -> Response:
 
-        return self.get('/booking', params=query_date.model_dump())
+        return self.get('/booking', params=query_date.model_dump(mode='json'))
 
 
 
@@ -30,19 +31,19 @@ class BookingsClient(APIClient):
 
 
 
-    def create_booking(self, request: BookingInfoSchema) -> Response:
+    def create_booking(self, request: RequestBookingSchema) -> Response:
 
-        return self.post('/booking', json=request.model_dump())
+        return self.post('/booking', json=request.model_dump(mode='json'))
 
 
 
-    def update_booking(self, id:int, request: BookingInfoSchema) -> Response:
+    def update_booking(self, id:int, request: RequestBookingSchema) -> Response:
 
-        return self.put(f'/booking/{id}', json=request.model_dump())
+        return self.put(f'/booking/{id}', json=request.model_dump(mode='json'))
 
     def patch_update_booking(self, id: int, request: RequestPatchSchema) -> Response:
 
-        return self.patch(f'/booking/{id}', json=request.model_dump(exclude_none=True))
+        return self.patch(f'/booking/{id}', json=request.model_dump(exclude_none=True, mode='json'))
                                                                   #исключить поля none
 
     def delete_booking(self, id: int) -> Response:

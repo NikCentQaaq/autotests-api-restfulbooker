@@ -1,4 +1,5 @@
 pytest_plugins = (
     "fixtures.booking",
-    "fixtures.user"
+    "fixtures.user",
+    "fixtures.auth"
 )

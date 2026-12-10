@@ -1,5 +1,7 @@
-from datetime import date
+
 from pydantic import BaseModel, Field, RootModel
+
+from clients.bookings.booking_date_schema import BookingsDateSchema
 from tools.faker import fake
 
 
@@ -9,10 +11,6 @@ class BookingsNameSchema(BaseModel):
     firstname: str
     lastname: str
 
-
-class BookingsDateSchema(BaseModel):
-    checkin: date
-    checkout: date
 
 
 # ---------- GET ----------
