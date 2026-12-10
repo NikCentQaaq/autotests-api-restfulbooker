@@ -37,6 +37,7 @@ def private_booking_client(function_user):
 @pytest.fixture
 def created_booking(
     public_booking_client: BookingsClient,
+    private_booking_client: BookingsClient,
 ) -> ResponseCreateBookingSchema:
 
     request = RequestBookingSchema()
@@ -45,7 +46,21 @@ def created_booking(
 
     assert_status_code(response.status_code, HTTPStatus.OK)
 
-    return ResponseCreateBookingSchema.model_validate(response.json())
+    booking = ResponseCreateBookingSchema.model_validate(response.json())
+
+    yield booking
+
+    response_get = private_booking_client.get_booking_by_id(
+        id=booking.bookingid
+    )
+
+    if response_get.status_code == HTTPStatus.OK:
+        delete_response = private_booking_client.delete_booking(
+            id=booking.bookingid
+        )
+        assert_status_code(delete_response.status_code, HTTPStatus.CREATED)
+
+
 
 
 

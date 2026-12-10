@@ -1,3 +1,4 @@
+from datetime import timedelta
 from email.policy import HTTP
 from http import HTTPStatus
 
@@ -10,7 +11,7 @@ from clients.bookings.booking_schema import ResponseGetBookingsIdsSchema, Bookin
     ResponseCreateBookingSchema, BookingInfoSchema, RequestBookingSchema, RequestPatchSchema
 from tools.asserts.base import assert_status_code
 from tools.asserts.booking import assert_booking, assert_create_booking_response, assert_update_booking_response, \
-    assert_partial_update_booking_response
+    assert_partial_update_booking_response, assert_get_bookings_response
 from tools.faker import fake
 
 
@@ -20,8 +21,6 @@ class TestBooking:
     def test_get_all_booking(self, public_booking_client: BookingsClient):
 
         response = public_booking_client.get_all_bookings()
-
-
 
         assert_status_code(response.status_code, HTTPStatus.OK)
 
@@ -47,27 +46,31 @@ class TestBooking:
 
         response_data = ResponseGetBookingsIdsSchema.model_validate(response.json())
 
-        assert response_data.root, "Список бронирований не должен быть пустым"
-
-        for booking in response_data.root:
-            assert booking.bookingid > 0
+        assert_get_bookings_response(response_data,expected_booking_ids=[created_booking.bookingid])
 
 
 
     def test_get_booking_by_date(self, public_booking_client: BookingsClient, created_booking: ResponseCreateBookingSchema):
+        checkin = created_booking.booking.bookingdates.checkin
+        checkout = created_booking.booking.bookingdates.checkout
 
-        request = BookingsDateSchema(checkin=created_booking.booking.bookingdates.checkin,
-                                     checkout=created_booking.booking.bookingdates.checkout)
+        request = BookingsDateSchema(
+            checkin=checkin - timedelta(days=1),
+            checkout=checkout + timedelta(days=1)
+        )
+
         response = public_booking_client.get_bookings_by_date(request)
 
         assert_status_code(response.status_code, HTTPStatus.OK)
 
         response_data = ResponseGetBookingsIdsSchema.model_validate(response.json())
 
-        assert response_data.root, "Список бронирований не должен быть пустым"
+        booking_ids = [booking.bookingid for booking in response_data.root]
 
-        for booking in response_data.root:
-            assert booking.bookingid > 0
+        assert created_booking.bookingid in booking_ids, (
+            f'Созданное бронирование с ID {created_booking.bookingid} '
+            f'не найдено при фильтрации по датам'
+        )
 
 
 

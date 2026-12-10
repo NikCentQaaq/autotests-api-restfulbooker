@@ -3,6 +3,9 @@ import allure
 from clients.bookings.booking_schema import BookingInfoSchema, ResponseGetBookingsIdsSchema, RequestBookingSchema, \
     RequestPatchSchema, ResponseCreateBookingSchema
 from tools.asserts.base import assert_equal
+from tools.logger import get_logger
+
+logger = get_logger('BOOKING_ASSERTIONS')
 
 
 @allure.step("Проверка значения полей бронирования")
@@ -10,6 +13,9 @@ def assert_booking(actual, expected):
     """
     Проверяет соответствия полей бронирования ожидаемому.
     """
+
+    logger.info("Проверка значения полей бронирования")
+
     assert_equal(actual.firstname, expected.firstname, "firstname")
     assert_equal(actual.lastname, expected.lastname, "lastname")
     assert_equal(actual.totalprice, expected.totalprice, "totalprice")
@@ -28,10 +34,15 @@ def assert_booking(actual, expected):
 
 @allure.step("Проверка ответа на создание бронирования")
 def assert_create_booking_response(request: RequestBookingSchema, response: ResponseCreateBookingSchema):
+
+    logger.info("Проверка ответа на создание бронирования")
+
     assert_booking(
         actual=response.booking,
         expected=request
     )
+
+
 
     assert response.bookingid is not None, "Идентификатор бронирования не должен быть None"
     assert response.bookingid > 0, "Идентификатор бронирования должен быть больше 0"
@@ -47,6 +58,9 @@ def assert_get_bookings_response(response: ResponseGetBookingsIdsSchema, expecte
     Проверка наличия созданных бронирований,
     а не полное совпадение списков, поскольку в системе
     """
+     logger.info("Проверка ответа на получение списка бронирований")
+
+
      actual_booking_ids = [
          booking.bookingid for booking in response.root
      ]
@@ -64,6 +78,8 @@ def assert_update_booking_response(request: RequestBookingSchema, response: Book
     Проверка, что ответ на полное обновление бронирования
     соответствует данным из PUT-запроса.
     """
+
+    logger.info("Проверка ответа на полное обновление бронирования")
     assert_booking(actual=response, expected=request)
 
 
@@ -79,6 +95,8 @@ def assert_partial_update_booking_response(request: RequestPatchSchema, response
     Если поле не передавалось в запросе,
     его значение не проверяется.
     """
+
+    logger.info("Проверка ответа на частичное обновление бронирования")
 
     if request.firstname is not None:
         assert_equal(response.firstname, request.firstname, "firstname")
