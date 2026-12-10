@@ -1,0 +1,16 @@
+2026-12-10 09:40:06,932 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:07,157 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:07,163 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:07,369 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:07,376 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:07,584 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:07,584 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:07,586 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking?firstname=Aaron&lastname=Perez
+2026-12-10 09:40:07,644 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking?firstname=Aaron&lastname=Perez
+2026-12-10 09:40:07,644 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:07,644 | BOOKING_ASSERTIONS | INFO | Проверка ответа на получение списка бронирований
+2026-12-10 09:40:07,645 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4794
+2026-12-10 09:40:07,835 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4794
+2026-12-10 09:40:07,835 | HTTP_CLIENT | INFO | Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/4794
+2026-12-10 09:40:07,892 | HTTP_CLIENT | INFO | Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/4794
+2026-12-10 09:40:07,892 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 201

@@ -1,0 +1,11 @@
+curl -X 'PATCH' \
+  'https://restful-booker.herokuapp.com/booking/4813' \
+  -H 'host: restful-booker.herokuapp.com' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'cookie: token=fc02440715900cc' \
+  -H 'content-length: 20' \
+  -H 'content-type: application/json' \
+  -d '{"firstname":"Joel"}'

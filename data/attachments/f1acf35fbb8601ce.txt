@@ -1,0 +1,15 @@
+2026-12-10 09:40:09,441 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,615 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,620 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,806 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,817 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,993 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,993 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:09,994 | HTTP_CLIENT | INFO | Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/4820
+2026-12-10 09:40:10,181 | HTTP_CLIENT | INFO | Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/4820
+2026-12-10 09:40:10,181 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 201
+2026-12-10 09:40:10,181 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4820
+2026-12-10 09:40:10,238 | HTTP_CLIENT | INFO | Получен ответ 404 Not Found  https://restful-booker.herokuapp.com/booking/4820
+2026-12-10 09:40:10,238 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 404
+2026-12-10 09:40:10,239 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4820
+2026-12-10 09:40:10,296 | HTTP_CLIENT | INFO | Получен ответ 404 Not Found  https://restful-booker.herokuapp.com/booking/4820

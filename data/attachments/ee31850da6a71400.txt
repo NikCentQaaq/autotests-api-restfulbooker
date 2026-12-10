@@ -1,0 +1,17 @@
+2026-12-10 09:40:08,589 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:08,764 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:08,770 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:08,945 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:08,956 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,138 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,139 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:09,140 | HTTP_CLIENT | INFO | Отправляем запрос PATCH  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,315 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,316 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:09,316 | BOOKING_ASSERTIONS | INFO | Проверка ответа на частичное обновление бронирования
+2026-12-10 09:40:09,316 | BASE_ASSERTIONS | INFO | Проверка, что поле firstname содержит значение Joel
+2026-12-10 09:40:09,317 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,374 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,375 | HTTP_CLIENT | INFO | Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,431 | HTTP_CLIENT | INFO | Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/4813
+2026-12-10 09:40:09,432 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 201

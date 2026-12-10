@@ -1,0 +1,24 @@
+2026-12-10 09:40:08,821 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,000 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,005 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,194 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:40:09,204 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,379 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:40:09,379 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:09,381 | HTTP_CLIENT | INFO | Отправляем запрос PUT  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,563 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,564 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:40:09,564 | BOOKING_ASSERTIONS | INFO | Проверка ответа на полное обновление бронирования
+2026-12-10 09:40:09,564 | BOOKING_ASSERTIONS | INFO | Проверка значения полей бронирования
+2026-12-10 09:40:09,564 | BASE_ASSERTIONS | INFO | Проверка, что поле firstname содержит значение Joann
+2026-12-10 09:40:09,564 | BASE_ASSERTIONS | INFO | Проверка, что поле lastname содержит значение Cameron
+2026-12-10 09:40:09,565 | BASE_ASSERTIONS | INFO | Проверка, что поле totalprice содержит значение 21328
+2026-12-10 09:40:09,565 | BASE_ASSERTIONS | INFO | Проверка, что поле depositpaid содержит значение True
+2026-12-10 09:40:09,565 | BASE_ASSERTIONS | INFO | Проверка, что поле checkin содержит значение 2026-12-11
+2026-12-10 09:40:09,565 | BASE_ASSERTIONS | INFO | Проверка, что поле checkout содержит значение 2026-12-16
+2026-12-10 09:40:09,565 | BASE_ASSERTIONS | INFO | Проверка, что поле additionalneeds содержит значение Breakfast
+2026-12-10 09:40:09,566 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,622 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,623 | HTTP_CLIENT | INFO | Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,679 | HTTP_CLIENT | INFO | Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/4815
+2026-12-10 09:40:09,679 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 201
