@@ -1,8 +1,5 @@
-
 from datetime import date
-
 from pydantic import BaseModel, Field, RootModel
-
 from tools.faker import fake
 
 
