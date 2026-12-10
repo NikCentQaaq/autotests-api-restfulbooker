@@ -1,0 +1,8 @@
+curl -X 'DELETE' \
+  'https://restful-booker.herokuapp.com/booking/575' \
+  -H 'host: restful-booker.herokuapp.com' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'cookie: token=bc6c17730fb1a98'

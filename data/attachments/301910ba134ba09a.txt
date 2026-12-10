@@ -1,0 +1,12 @@
+INFO     HTTP_CLIENT:event_hooks.py:26 Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+INFO     HTTP_CLIENT:event_hooks.py:32 Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+INFO     BASE_ASSERTIONS:base.py:13 Проверка, что статус-код ответа равен 200
+INFO     BOOKING_ASSERTIONS:booking.py:38 Проверка ответа на создание бронирования
+INFO     BOOKING_ASSERTIONS:booking.py:17 Проверка значения полей бронирования
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле firstname содержит значение Kathy
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле lastname содержит значение Smith
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле totalprice содержит значение 16124
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле depositpaid содержит значение False
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле checkin содержит значение 2026-12-31
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле checkout содержит значение 2027-01-03
+INFO     BASE_ASSERTIONS:base.py:24 Проверка, что поле additionalneeds содержит значение Late checkout

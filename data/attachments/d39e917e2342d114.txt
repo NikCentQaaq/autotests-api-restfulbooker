@@ -1,0 +1,3 @@
+2026-12-10 09:11:57,488 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:57,682 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:57,682 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200

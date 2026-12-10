@@ -1,0 +1,8 @@
+curl -X 'GET' \
+  'https://restful-booker.herokuapp.com/booking/569' \
+  -H 'host: restful-booker.herokuapp.com' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'cookie: token=a714c8332640be4'

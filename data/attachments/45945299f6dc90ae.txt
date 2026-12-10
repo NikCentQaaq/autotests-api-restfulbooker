@@ -1,7 +1,0 @@
-curl -X 'GET' \
-  'https://restful-booker.herokuapp.com/booking?firstname=Tricia&lastname=Wiggins' \
-  -H 'host: restful-booker.herokuapp.com' \
-  -H 'accept: */*' \
-  -H 'accept-encoding: gzip, deflate' \
-  -H 'connection: keep-alive' \
-  -H 'user-agent: python-httpx/0.29.0'

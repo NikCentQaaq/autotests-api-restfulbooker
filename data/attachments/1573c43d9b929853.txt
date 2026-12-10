@@ -1,0 +1,24 @@
+2026-12-10 09:11:59,076 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:11:59,253 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:11:59,259 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:11:59,436 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
+2026-12-10 09:11:59,447 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:59,625 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:59,625 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:11:59,627 | HTTP_CLIENT | INFO | Отправляем запрос PUT  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,818 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,819 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:11:59,819 | BOOKING_ASSERTIONS | INFO | Проверка ответа на полное обновление бронирования
+2026-12-10 09:11:59,819 | BOOKING_ASSERTIONS | INFO | Проверка значения полей бронирования
+2026-12-10 09:11:59,819 | BASE_ASSERTIONS | INFO | Проверка, что поле firstname содержит значение Donald
+2026-12-10 09:11:59,819 | BASE_ASSERTIONS | INFO | Проверка, что поле lastname содержит значение Long
+2026-12-10 09:11:59,819 | BASE_ASSERTIONS | INFO | Проверка, что поле totalprice содержит значение 72251
+2026-12-10 09:11:59,820 | BASE_ASSERTIONS | INFO | Проверка, что поле depositpaid содержит значение False
+2026-12-10 09:11:59,820 | BASE_ASSERTIONS | INFO | Проверка, что поле checkin содержит значение 2026-12-21
+2026-12-10 09:11:59,820 | BASE_ASSERTIONS | INFO | Проверка, что поле checkout содержит значение 2027-01-05
+2026-12-10 09:11:59,820 | BASE_ASSERTIONS | INFO | Проверка, что поле additionalneeds содержит значение Extra pillows
+2026-12-10 09:11:59,821 | HTTP_CLIENT | INFO | Отправляем запрос GET  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,877 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,878 | HTTP_CLIENT | INFO | Отправляем запрос DELETE  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,934 | HTTP_CLIENT | INFO | Получен ответ 201 Created  https://restful-booker.herokuapp.com/booking/589
+2026-12-10 09:11:59,935 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 201

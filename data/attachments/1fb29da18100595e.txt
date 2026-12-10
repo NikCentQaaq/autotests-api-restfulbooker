@@ -1,5 +1,0 @@
-2026-12-10 09:09:24,046 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/auth
-2026-12-10 09:09:24,156 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/auth
-2026-12-10 09:09:24,156 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
-2026-12-10 09:09:24,157 | AUTHENTICATION_ASSERTIONS | INFO | Проверка ответа на авторизацию
-2026-12-10 09:09:24,157 | BASE_ASSERTIONS | INFO | Проверка, что поле token непустое

@@ -1,0 +1,12 @@
+2026-12-10 09:11:58,600 | HTTP_CLIENT | INFO | Отправляем запрос POST  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:58,784 | HTTP_CLIENT | INFO | Получен ответ 200 OK  https://restful-booker.herokuapp.com/booking
+2026-12-10 09:11:58,785 | BASE_ASSERTIONS | INFO | Проверка, что статус-код ответа равен 200
+2026-12-10 09:11:58,785 | BOOKING_ASSERTIONS | INFO | Проверка ответа на создание бронирования
+2026-12-10 09:11:58,785 | BOOKING_ASSERTIONS | INFO | Проверка значения полей бронирования
+2026-12-10 09:11:58,785 | BASE_ASSERTIONS | INFO | Проверка, что поле firstname содержит значение Kathy
+2026-12-10 09:11:58,785 | BASE_ASSERTIONS | INFO | Проверка, что поле lastname содержит значение Smith
+2026-12-10 09:11:58,785 | BASE_ASSERTIONS | INFO | Проверка, что поле totalprice содержит значение 16124
+2026-12-10 09:11:58,785 | BASE_ASSERTIONS | INFO | Проверка, что поле depositpaid содержит значение False
+2026-12-10 09:11:58,786 | BASE_ASSERTIONS | INFO | Проверка, что поле checkin содержит значение 2026-12-31
+2026-12-10 09:11:58,786 | BASE_ASSERTIONS | INFO | Проверка, что поле checkout содержит значение 2027-01-03
+2026-12-10 09:11:58,786 | BASE_ASSERTIONS | INFO | Проверка, что поле additionalneeds содержит значение Late checkout

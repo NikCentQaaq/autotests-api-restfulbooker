@@ -1,0 +1,10 @@
+curl -X 'POST' \
+  'https://restful-booker.herokuapp.com/booking' \
+  -H 'host: restful-booker.herokuapp.com' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 174' \
+  -H 'content-type: application/json' \
+  -d '{"firstname":"Daniel","lastname":"Abbott","totalprice":69598,"depositpaid":true,"bookingdates":{"checkin":"2027-01-02","checkout":"2027-01-06"},"additionalneeds":"Breakfast"}'
